@@ -1,0 +1,6 @@
+@_03_First_EndPoint_Rest_HostAddress = http://localhost:5235
+
+GET {{_03_First_EndPoint_Rest_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

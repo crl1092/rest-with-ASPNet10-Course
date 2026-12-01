@@ -1,3 +1,5 @@
+using _03_First_EndPoint_Rest.Services;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace _03_First_EndPoint_Rest.Controllers;
@@ -6,104 +8,47 @@ namespace _03_First_EndPoint_Rest.Controllers;
 [Route("[controller]")]
 public class CalculatorController : ControllerBase
 {
-   [HttpGet("sum/{firstNumber}/{secondNumber}")]
-   public IActionResult GetSum(string firstNumber, string secondNumber)
+   private readonly IMathService _mathService;
+   public CalculatorController(IMathService mathService)
    {
-      if (IsNumeric(firstNumber) && IsNumeric(secondNumber))
-      {
-         var sum = ConvertToDecimal(firstNumber) + ConvertToDecimal(secondNumber);
-         return Ok($"{firstNumber} + {secondNumber} = {sum}");
-      }
-      return BadRequest("invalid input");
+      _mathService = mathService;
+   }
+   [HttpGet("sum/{firstNumber}/{secondNumber}")]
+   public Results<Ok<string>,BadRequest<string>> GetSum(string firstNumber, string secondNumber)
+   {
+     return _mathService.Sum(firstNumber, secondNumber);
    }
    
    
    [HttpGet("substract/{firstNumber}/{secondNumber}")]
-   public IActionResult GetSubtraction(string firstNumber, string secondNumber)
+   public Results<Ok<string>,BadRequest<string>> GetSubtraction(string firstNumber, string secondNumber)
    {
-      if (IsNumeric(firstNumber) && IsNumeric(secondNumber))
-      {
-         var subtraction = ConvertToDecimal(firstNumber) - ConvertToDecimal(secondNumber);
-         return Ok($"{firstNumber} - {secondNumber} = {subtraction}");
-      }
-      return BadRequest("invalid input");
+      return _mathService.Subtract(firstNumber, secondNumber);
    }
    
    [HttpGet("multiply/{firstNumber}/{secondNumber}")]
-   public IActionResult GetMultiplication(string firstNumber, string secondNumber)
+   public Results<Ok<string>,BadRequest<string>> GetMultiplication(string firstNumber, string secondNumber)
    {
-      if (IsNumeric(firstNumber) && IsNumeric(secondNumber))
-      {
-         var multiplication = ConvertToDecimal(firstNumber) * ConvertToDecimal(secondNumber);
-         return Ok($"{firstNumber} X {secondNumber} = {multiplication}");
-      }
-      return BadRequest("invalid input");
+      return _mathService.Multiply(firstNumber, secondNumber);
    }
    
    
    [HttpGet("division/{firstNumber}/{secondNumber}")]
-   public IActionResult GetDivision(string firstNumber, string secondNumber)
+   public Results<Ok<string>,BadRequest<string>> GetDivision(string firstNumber, string secondNumber)
    {
-      if (IsNumeric(firstNumber) && IsNumeric(secondNumber))
-      {
-         if (secondNumber == "0")
-         {
-            return BadRequest("Não é possível fazer divisão por zero");
-         }
-         var division = ConvertToDecimal(firstNumber) / ConvertToDecimal(secondNumber);
-         return Ok($"{firstNumber} / {secondNumber} = {division}");
-      }
-      return BadRequest("invalid input");
+      return _mathService.Divide(firstNumber, secondNumber);
    }
    
    [HttpGet("media/{firstNumber}/{secondNumber}")]
-   public IActionResult GetMedia(string firstNumber, string secondNumber)
+   public Results<Ok<string>,BadRequest<string>> GetMedia(string firstNumber, string secondNumber)
    {
-      if (IsNumeric(firstNumber) && IsNumeric(secondNumber))
-      {
-         var media = (ConvertToDecimal(firstNumber) + ConvertToDecimal(secondNumber)) / 2;
-         return Ok($"Media = {media}");
-      }
-      return BadRequest("invalid input");
+      return _mathService.Meal(firstNumber, secondNumber);
    }
    
    [HttpGet("raiz/{firstNumber}")]
-   public IActionResult GetRaiz(String firstNumber)
+   public Results<Ok<string>,BadRequest<string>> GetRaiz(String firstNumber)
    {
-      if (IsNumeric(firstNumber))
-      {
-         var raiz =Math.Sqrt((double)ConvertToDecimal(firstNumber));
-         return Ok($"A raiz quadrada de {firstNumber} é: {raiz}");
-      }
-      return BadRequest("invalid input");
+      return _mathService.SquareRoot(firstNumber);
    }
 
-   private static bool IsNumeric(string strNumber)
-   {
-      decimal decimalValue;
-      bool isNumber = decimal.TryParse(
-         strNumber,
-         System.Globalization.NumberStyles.Any,
-         System.Globalization.NumberFormatInfo.InvariantInfo,
-         out decimalValue
-         );
-      return isNumber;
-   }
-
-   private static decimal ConvertToDecimal(string strNumber)
-   {
-      decimal decimalValue;
-      if (decimal.TryParse(
-             strNumber,
-             System.Globalization.NumberStyles.Any,
-             System.Globalization.NumberFormatInfo.InvariantInfo,
-             out decimalValue
-             )
-          )
-      {
-         return decimalValue;
-      }
-
-      return 0;
-   }
 }

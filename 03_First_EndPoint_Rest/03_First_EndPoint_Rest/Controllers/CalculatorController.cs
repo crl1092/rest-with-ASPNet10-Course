@@ -16,6 +16,45 @@ public class CalculatorController : ControllerBase
       }
       return BadRequest("invalid input");
    }
+   
+   
+   [HttpGet("substract/{firstNumber}/{secondNumber}")]
+   public IActionResult GetSubtraction(string firstNumber, string secondNumber)
+   {
+      if (IsNumeric(firstNumber) && IsNumeric(secondNumber))
+      {
+         var subtraction = ConvertToDecimal(firstNumber) - ConvertToDecimal(secondNumber);
+         return Ok($"{firstNumber} - {secondNumber} = {subtraction}");
+      }
+      return BadRequest("invalid input");
+   }
+   
+   [HttpGet("multiply/{firstNumber}/{secondNumber}")]
+   public IActionResult GetMultiplication(string firstNumber, string secondNumber)
+   {
+      if (IsNumeric(firstNumber) && IsNumeric(secondNumber))
+      {
+         var multiplication = ConvertToDecimal(firstNumber) * ConvertToDecimal(secondNumber);
+         return Ok($"{firstNumber} X {secondNumber} = {multiplication}");
+      }
+      return BadRequest("invalid input");
+   }
+   
+   
+   [HttpGet("division/{firstNumber}/{secondNumber}")]
+   public IActionResult GetDivision(string firstNumber, string secondNumber)
+   {
+      if (IsNumeric(firstNumber) && IsNumeric(secondNumber))
+      {
+         if (secondNumber == "0")
+         {
+            return BadRequest("Não é possível fazer divisão por zero");
+         }
+         var division = ConvertToDecimal(firstNumber) / ConvertToDecimal(secondNumber);
+         return Ok($"{firstNumber} / {secondNumber} = {division}");
+      }
+      return BadRequest("invalid input");
+   }
 
    private static bool IsNumeric(string strNumber)
    {

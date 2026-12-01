@@ -55,6 +55,28 @@ public class CalculatorController : ControllerBase
       }
       return BadRequest("invalid input");
    }
+   
+   [HttpGet("media/{firstNumber}/{secondNumber}")]
+   public IActionResult GetMedia(string firstNumber, string secondNumber)
+   {
+      if (IsNumeric(firstNumber) && IsNumeric(secondNumber))
+      {
+         var media = (ConvertToDecimal(firstNumber) + ConvertToDecimal(secondNumber)) / 2;
+         return Ok($"Media = {media}");
+      }
+      return BadRequest("invalid input");
+   }
+   
+   [HttpGet("raiz/{firstNumber}")]
+   public IActionResult GetRaiz(String firstNumber)
+   {
+      if (IsNumeric(firstNumber))
+      {
+         var raiz =Math.Sqrt((double)ConvertToDecimal(firstNumber));
+         return Ok($"A raiz quadrada de {firstNumber} é: {raiz}");
+      }
+      return BadRequest("invalid input");
+   }
 
    private static bool IsNumeric(string strNumber)
    {
